@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas | Festive Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle, #e74c3c, #c0392b);
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* --- HEADER NAVIGATION --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo { font-family: 'Mountains of Christmas', cursive; font-size: 2.5rem; }
+
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 300; opacity: 0.8; transition: 0.3s; }
+        nav ul li a:hover { opacity: 1; text-shadow: 0 0 10px white; }
+
+        /* --- MAIN CONTENT --- */
+        .container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: calc(100vh - 100px);
+            position: relative;
+        }
+
+        .greetings { font-size: 1.5rem; letter-spacing: 3px; margin-bottom: 10px; }
+
+        .title {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 8rem;
+            line-height: 0.9;
+            text-shadow: 0 0 20px rgba(255,255,255,0.6);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { transform: scale(1); text-shadow: 0 0 20px white; }
+            to { transform: scale(1.05); text-shadow: 0 0 40px white, 0 0 10px gold; }
+        }
+
+        /* --- DANCING SANTA & FRIENDS --- */
+        .character-box {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 50px;
+            margin-top: 20px;
+        }
+
+        .emoji { font-size: 5rem; animation: bounce 2s infinite ease-in-out; }
+        .santa { font-size: 8rem; animation-delay: 0.2s; }
+        .reindeer { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        /* --- SNOWHILL & BLESSINGS --- */
+        .snow-ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background: white;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .blessings {
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+
+        /* --- SNOWFALL --- */
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) translateX(20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🎄 Christmas</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Greetings</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <p class="greetings">Season's Greetings</p>
+        <h1 class="title">Merry<br>Christmas</h1>
+
+        <div class="character-box">
+            <div class="emoji">☃️</div>
+            <div class="emoji santa">🎅</div>
+            <div class="emoji reindeer">🦌</div>
+        </div>
+    </div>
+
+    <div class="snow-ground">
+        <p class="blessings">✨ May your days be merry and bright! ✨</p>
+    </div>
+
+    <script>
+        function createSnow() {
+            const body = document.querySelector('body');
+            for (let i = 0; i < 50; i++) {
+                let flake = document.createElement('div');
+                flake.className = 'snowflake';
+                let size = Math.random() * 8 + 2 + 'px';
+                flake.style.width = size;
+                flake.style.height = size;
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.opacity = Math.random();
+                flake.style.animationDuration = Math.random() * 3 + 4 + 's';
+                flake.style.animationDelay = Math.random() * 5 + 's';
+                body.appendChild(flake);
+            }
+        }
+        createSnow();
+    </script>
+</body>
+</html>
